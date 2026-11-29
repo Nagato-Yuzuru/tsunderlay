@@ -118,7 +118,7 @@ jobs:
           ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
       # A tag run must not restore a cache that another run wrote.
-      - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install_args: go
           cache: false
@@ -188,7 +188,7 @@ jobs:
             mise.lock
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install_args: git-cliff
           cache: false
