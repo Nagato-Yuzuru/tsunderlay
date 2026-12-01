@@ -1,6 +1,6 @@
 module github.com/Nagato-Yuzuru/tsunderlay
 
-go 1.27.3
+go 1.27.4
 
 require (
 	github.com/google/go-cmp v0.7.0
@@ -9,7 +9,7 @@ require (
 	golang.org/x/net v0.63.0
 	golang.org/x/sync v0.25.0
 	golang.org/x/sys v0.50.0
-	tailscale.com v1.104.5
+	tailscale.com v1.106.1
 )
 
 require (
