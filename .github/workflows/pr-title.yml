@@ -1,5 +1,5 @@
 # A squash merge uses the PR title as the commit subject, so the title is the
-# only commit subject that reaches main. The changelog parser checks it.
+# only commit subject that reaches main. release-please reads it.
 name: pr-title
 
 on:
@@ -13,10 +13,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  MISE_LOCKED: "1"
-  MISE_NO_HOOKS: "1"
-
 jobs:
   pr-title:
     runs-on: ubuntu-latest
@@ -25,9 +21,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
-        with:
-          install_args: git-cliff
       - env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
