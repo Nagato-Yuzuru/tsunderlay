@@ -34,6 +34,9 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # The App key can tag a release. The release environment admits only
+    # main, so a workflow on another branch cannot read the key.
+    environment: release
     outputs:
       created: ${{ steps.release.outputs.release_created }}
       tag: ${{ steps.release.outputs.tag_name }}
