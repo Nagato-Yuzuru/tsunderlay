@@ -21,3 +21,20 @@ changes the routes of the host.
 
 We squash-merge each pull request, and we can edit its title. The commits in
 a pull request need no special format.
+
+The title must be a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/),
+because it sets the next version and the release notes:
+
+| Title | Next version before 1.0.0 | In the release notes |
+| --- | --- | --- |
+| `feat: …` or a breaking change (`feat!: …`) | minor | Yes |
+| `fix: …` | patch | Yes |
+| `perf`, `docs`, `revert` | patch | Yes |
+| `build`, `chore`, `ci`, `refactor`, `style`, `test` | no release | No |
+
+## Releases
+
+The release workflow keeps a release PR open with the next version and its
+notes. To change the notes, push a commit to that PR. Merge it to release:
+the workflow tags the merge commit, builds the binary, and publishes the
+GitHub Release.

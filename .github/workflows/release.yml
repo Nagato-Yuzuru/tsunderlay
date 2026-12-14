@@ -1,123 +1,85 @@
-# The owner pushes a signed tag vX.Y.Z on main. This workflow checks the
-# tag, builds a universal darwin binary from it with a provenance
-# attestation, and makes a draft GitHub Release with the binary and the
-# notes that git-cliff generates. The owner edits the draft and publishes
-# it. The workflow makes no tag. Each run replaces the notes of the draft.
+# On each push to main, release-please keeps a release PR up to date: the
+# next version and its notes, from the Conventional Commit subjects since the
+# last release. To change the notes, push a commit to that PR. The merge of
+# the release PR is the release: release-please makes the tag and a draft
+# release, this workflow builds a universal darwin binary from the tag with a
+# provenance attestation, attaches it, and publishes the release.
 #
-# A manual run from main takes an existing tag, for example a tag that an
-# older version of this workflow handled. It builds from the tag and
-# updates its draft. It does not move the tag: the Go module proxy keeps the
-# content of each version that it fetched. The attestation of a manual run
-# names main as its source ref, because main holds the workflow that ran.
+# The merge of the release PR is the only way to release. The ruleset of
+# main admits a change only through a PR with passing checks, and the ruleset
+# of v* tags lets only the release GitHub App create a tag. The App key is in
+# the release environment, which admits only main. The README tells users to
+# verify the attestation against this file, so the build must stay in a
+# workflow with this path.
+#
+# If build or publish fails, use "Re-run failed jobs". A new run of the
+# release-please job does not make the release again, because the tag exists.
 name: release
 
 on:
   push:
-    tags: ["v*"]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: An existing version tag, for example v0.1.0
-        required: true
-        type: string
+    branches: [main]
 
 permissions:
   contents: read
 
+# A release must not stop half way, so a second run waits.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 env:
   MISE_LOCKED: "1"
   MISE_NO_HOOKS: "1"
-  TAG: ${{ inputs.tag || github.ref_name }}
-
-# A release must not stop half way, so a second run for the same tag waits.
-concurrency:
-  group: ${{ github.workflow }}-${{ inputs.tag || github.ref_name }}
-  cancel-in-progress: false
 
 jobs:
-  verify:
+  release-please:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
+    # The App key can tag a release. The release environment admits only
+    # main, so a workflow on another branch cannot read the key.
+    environment: release
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
     steps:
-      # The attestation names the workflow file and the ref that ran it, so
-      # only the workflow on main may build a release.
-      - name: Check the ref of a manual run
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          if [ "$GITHUB_REF" != refs/heads/main ]; then
-            echo "::error::Run this workflow from main, not from $GITHUB_REF"
-            exit 1
-          fi
-      # Semver 2.0.0 with the prefix v, without build metadata: go build
-      # records no version for a tag with a + part. A tag with a pre-release
-      # part makes a pre-release.
-      - name: Check the tag name
-        shell: bash
-        run: |
-          semver='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$'
-          if ! [[ $TAG =~ $semver ]]; then
-            echo "::error::The tag $TAG is not a semver version with the prefix v"
-            exit 1
-          fi
-      # Only an annotated tag has a signature. The API reports whether GitHub
-      # verified the signature with a key of the tagger's account.
-      - name: Check the tag signature
-        run: |
-          object=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object | "\(.type) \(.sha)"')
-          type=${object% *} sha=${object#* }
-          if [ "$type" != tag ]; then
-            echo "::error::The tag $TAG is not an annotated tag. Use git tag -s"
-            exit 1
-          fi
-          verification=$(gh api "repos/$GH_REPO/git/tags/$sha" --jq '.verification | "\(.verified) \(.reason)"')
-          verified=${verification%% *} reason=${verification#* }
-          if [ "$verified" != true ]; then
-            echo "::error::GitHub did not verify the signature of the tag $TAG: $reason"
-            exit 1
-          fi
-      # A published release belongs to its readers: the workflow changes
-      # only a draft. Check before the build, not after it.
-      - name: Check that the release is not published
-        run: |
-          if state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>&1); then
-            if [ "$state" != true ]; then
-              echo "::error::The release $TAG is published. Change it by hand"
-              exit 1
-            fi
-          elif [ "$state" != "release not found" ]; then
-            echo "::error::Cannot read the release $TAG: $state"
-            exit 1
-          fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # GitHub does not start workflows for a PR or a tag that GITHUB_TOKEN
+      # makes. The release PR needs the ci checks to merge, so release-please
+      # uses a token of the App.
+      - id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          ref: refs/tags/${{ env.TAG }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Check that the tag is on main
-        run: |
-          git fetch --no-tags origin main
-          if ! git merge-base --is-ancestor "$TAG^{commit}" FETCH_HEAD; then
-            echo "::error::The tag $TAG is not on main"
-            exit 1
-          fi
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+      - id: release
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        with:
+          token: ${{ steps.token.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
 
   build:
-    needs: verify
+    needs: release-please
+    if: needs.release-please.outputs.created == 'true'
     runs-on: macos-latest
     timeout-minutes: 10
     permissions:
       contents: read
       id-token: write
       attestations: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag }}
+    outputs:
+      module: ${{ steps.module.outputs.module }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
-      # A tag run must not restore a cache that another run wrote.
+      # A release run must not restore a cache that another run wrote.
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           install_args: go
@@ -154,6 +116,8 @@ jobs:
           subject-path: |
             dist/tsunderlay-darwin-universal.tar.gz
             dist/SHA256SUMS
+      - id: module
+        run: printf 'module=%s\n' "$(go list -m)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
@@ -161,54 +125,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The notes come from a job without a write token, because mise and
-  # git-cliff run in it.
-  notes:
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      module: ${{ steps.module.outputs.module }}
-    steps:
-      # git-cliff needs the full history and all tags of the release, but
-      # the configuration of this run: a manual run for an old tag uses the
-      # current notes format.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: refs/tags/${{ env.TAG }}
-          path: src
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: cfg
-          sparse-checkout: |
-            cliff.toml
-            mise.toml
-            mise.lock
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
-        with:
-          install_args: git-cliff
-          cache: false
-          working_directory: cfg
-      - name: Generate the notes
-        working-directory: cfg
-        run: |
-          mkdir -p "$RUNNER_TEMP/notes"
-          git-cliff --repository ../src --config cliff.toml --current --output "$RUNNER_TEMP/notes/notes.md"
-      - id: module
-        run: printf 'module=%s\n' "$(sed -n 's/^module //p' src/go.mod)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: notes
-          path: ${{ runner.temp }}/notes/
-          if-no-files-found: error
-          retention-days: 1
-
-  draft:
-    needs: [build, notes]
+  publish:
+    needs: [release-please, build]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -216,39 +134,37 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.release-please.outputs.tag }}
+      MODULE: ${{ needs.build.outputs.module }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
           path: dist
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: notes
-          path: notes
-      # verify refused a published release. A release that appears after it
-      # makes create fail: no tag has two releases.
-      - name: Create or update the draft
+      # A published release belongs to its readers, so a re-run changes
+      # only a draft. The binary is attached before the release is
+      # published, so no reader sees a release without it.
+      - name: Attach the binary and publish the release
         run: |
-          case "$TAG" in
-            *-*) prerelease=--prerelease ;;
-            *) prerelease= ;;
-          esac
-          if gh release view "$TAG" --json isDraft >/dev/null 2>&1; then
-            gh release edit "$TAG" --notes-file notes/notes.md
-            gh release upload "$TAG" dist/* --clobber
-          else
-            # shellcheck disable=SC2086 # an empty $prerelease must vanish
-            gh release create "$TAG" --draft --verify-tag --title "$TAG" \
-              --notes-file notes/notes.md $prerelease dist/*
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" != true ]; then
+            echo "::error::The release $TAG is published. Change it by hand"
+            exit 1
           fi
-      # The tag is the Go release: go install can fetch the version before
-      # the draft is published. The proxy fetches a version on the first
+          gh release upload "$TAG" dist/* --clobber
+          notes=$(gh release view "$TAG" --json body --jq .body)
+          install="Download \`tsunderlay-darwin-universal.tar.gz\` below, or build it with \`go install $MODULE@$TAG\`. [Install](https://github.com/$GH_REPO#install) has the next steps."
+          # A re-run must not add the line twice.
+          case "$notes" in
+            *"$install"*) ;;
+            *) printf '%s\n\n%s\n' "$install" "$notes" > "$RUNNER_TEMP/notes.md"
+               gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md" ;;
+          esac
+          gh release edit "$TAG" --draft=false --latest
+      # The tag is the Go release. The proxy fetches a version on the first
       # request for it, so this request makes the version available to
       # go install and pkg.go.dev at once. The proxy path writes each
       # upper-case letter as "!" and the lower case.
       - name: Fetch the version into the Go module proxy
-        env:
-          MODULE: ${{ needs.notes.outputs.module }}
         run: |
           escaped=$(printf '%s\n' "$MODULE" | sed 's/[A-Z]/!\L&/g')
           curl -fsS --retry 3 "https://proxy.golang.org/$escaped/@v/$TAG.info"
