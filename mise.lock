@@ -3,50 +3,50 @@
 lockfile_version = 3
 
 [[tools."github:open-telemetry/weaver"]]
-version = "0.28.0"
+version = "0.29.0"
 backend = "github:open-telemetry/weaver"
-specifiers = ["0.28.0"]
+specifiers = ["v0.29.0"]
 
 [tools."github:open-telemetry/weaver"."platforms.linux-arm64"]
-checksum = "sha256:dab3251667c64e7bf5e20f294667a5ac9c041ee21212f8390e6affe70c487ddc"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116757"
+checksum = "sha256:bbafa201933209a192b19fdeab59593f58d0ee8d618e6ca3dae4132a037f91f6"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/828025640"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.linux-arm64-musl"]
-checksum = "sha256:55a47e3d6226a372570b65853e56413266c149aaa7716172bdffb0dc8422d544"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-aarch64-unknown-linux-musl.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116776"
+checksum = "sha256:772aebb12dda8984b2e4bab7782454aba88aa8f8a7ac232dc91795be7a384997"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-aarch64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/828025668"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.linux-x64"]
-checksum = "sha256:9878e2d56ad82ae441b0b527377a4f6001ae19f4af362fb0a4d951884f59ab61"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116864"
+checksum = "sha256:4d15f5cd47ff667b4a7b373c4c0ecfaeb1e8f4718a41e239ccae6a9833831da2"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/828025780"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.linux-x64-musl"]
-checksum = "sha256:69069769ec3509c358ddbfbc29ff9965590fe4f8dd8b03e1c1e1be1ae56122e8"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-x86_64-unknown-linux-musl.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116889"
+checksum = "sha256:3c1a62af71b7d5cd7285d1504a28eddbaa6e233a91632a7a4f786f7fe44c37e2"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-x86_64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/828025805"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.macos-arm64"]
-checksum = "sha256:b334b37372325f77374b461fd6a11d38bc050122832eb83a9732fcd6831a5ab1"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116718"
+checksum = "sha256:ced60fe9bf254db9105687f43abe6cb6722c9c1dfe0e777f632a69a84a0fda20"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/828025596"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.macos-x64"]
-checksum = "sha256:40dd65d72b43bc97041b849203e450b322cd786629af8f926cfd2d05798d9ca4"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-x86_64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116802"
+checksum = "sha256:5b9d3ffdf8879b8a19d8d2310d8b3bac2d042ab792042e833721c616c72d32f4"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/828025721"
 provenance = "github-attestations"
 
 [tools."github:open-telemetry/weaver"."platforms.windows-x64"]
-checksum = "sha256:23204db0d97bee60a51bb4e9ee0c185ea3cc5f788ceb51b0ded2135d297ccf10"
-url = "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/weaver-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/641116835"
+checksum = "sha256:362e9669cd67a5469b2f310d6733ec8273a4f72a7168b2ee906a9a22256dd1a8"
+url = "https://github.com/open-telemetry/weaver/releases/download/v0.29.0/weaver-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/open-telemetry/weaver/releases/assets/828025769"
 provenance = "github-attestations"
 
 [[tools.go]]
@@ -135,97 +135,97 @@ url_api = "https://api.github.com/repos/golangci/golangci-lint/releases/assets/6
 provenance = "github-attestations"
 
 [[tools.jactionlint]]
-version = "2.7.0"
+version = "2.7.1"
 backend = "packslip:github.com/jdx/jactionlint"
-specifiers = ["v2.7.0"]
+specifiers = ["v2.7.1"]
 
 [tools.jactionlint."platforms.linux-arm64"]
-checksum = "sha256:a615936cb17f36a9a6472d3a402a0752403b49c5cf18c1820cdbc74012759fa4"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_linux_arm64.tar.gz"
+checksum = "sha256:a299fff0ccb1aafe4b34ad28912ba0325a45f712ead9cff7ed1a833f3ba78f74"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.linux-arm64-musl"]
-checksum = "sha256:a615936cb17f36a9a6472d3a402a0752403b49c5cf18c1820cdbc74012759fa4"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_linux_arm64.tar.gz"
+checksum = "sha256:a299fff0ccb1aafe4b34ad28912ba0325a45f712ead9cff7ed1a833f3ba78f74"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.linux-x64"]
-checksum = "sha256:a86405db17b2dd04c0b431d07da7c4cc3ff49f13f5b3c0f72d732d72af4bee7a"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_linux_amd64.tar.gz"
+checksum = "sha256:4aea8bb6a67b0a08820d6990a9abcede410ceff0b357d51ae6c854840a53fdbb"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.linux-x64-musl"]
-checksum = "sha256:a86405db17b2dd04c0b431d07da7c4cc3ff49f13f5b3c0f72d732d72af4bee7a"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_linux_amd64.tar.gz"
+checksum = "sha256:4aea8bb6a67b0a08820d6990a9abcede410ceff0b357d51ae6c854840a53fdbb"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.macos-arm64"]
-checksum = "sha256:2d5b5cad53212b5d6eee235596715c24d25acbcdbe73e347fe49785395458814"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_darwin_arm64.tar.gz"
+checksum = "sha256:963e891df3b04f4144ce1add18fcb3e7d54d2b56c9d8f2f4546eaadd29960bd7"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_darwin_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.macos-x64"]
-checksum = "sha256:a383f17a2d5cc1b26bc5a0e531175704a94ac2b08abbb5f6d46027f36fa3a244"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_darwin_amd64.tar.gz"
+checksum = "sha256:4da430868f461f8bff338bf2abadbbae1b7efe2b69113df2cd8f2c01c3fbcdd8"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_darwin_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.windows-x64"]
-checksum = "sha256:61909e844575bf04f0418df0d1e1aa2674bff760597f85fa64eccbcee5cfdc86"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_windows_amd64.zip"
+checksum = "sha256:acf967bc9d07d2094ceb5b7a66f437cc5621dd9d58e3f3b63834e682ef72c21d"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_windows_amd64.zip"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [[tools.prek]]
-version = "0.5.12"
+version = "0.6.0"
 backend = "aqua:j178/prek"
-specifiers = ["0.5.12"]
+specifiers = ["0.6.0"]
 
 [tools.prek."platforms.linux-arm64"]
-checksum = "sha256:5080df033c90239233822268086e2e8fad122750f4aa57a38065de865805433f"
-url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080851"
+checksum = "sha256:892aa5b6ef288c82f5831a9433accdf936905a3aab51cd8302992b9cf7adc675"
+url = "https://github.com/j178/prek/releases/download/v0.6.0/prek-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/817269727"
 provenance = "github-attestations"
 
 [tools.prek."platforms.linux-arm64-musl"]
-checksum = "sha256:254fd9421672e778b88f017d33dc419c8d3a1c878d31e16603031ea08b7b8a14"
-url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080857"
+checksum = "sha256:a9cb4fc96bc37ac07a3b6386bf17355218ba9496626b4e40d5d9b71e3ef20258"
+url = "https://github.com/j178/prek/releases/download/v0.6.0/prek-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/817269736"
 provenance = "github-attestations"
 
 [tools.prek."platforms.linux-x64"]
-checksum = "sha256:646c2172a9c8e3b4b33ec803fd027d679ee3319db35a20b53dd2a206f8a15763"
-url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080983"
+checksum = "sha256:90306caeeb22da633a36fc4c4d9a1f7eda1fe52fc3f980c6697533ed608ec5b5"
+url = "https://github.com/j178/prek/releases/download/v0.6.0/prek-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/817269871"
 provenance = "github-attestations"
 
 [tools.prek."platforms.linux-x64-musl"]
-checksum = "sha256:5296788a63b9aea32ffadf2339b555a2ec2df72d49fbb77966e282fe1aedb5f7"
-url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080984"
+checksum = "sha256:a36fc9f902deb1498a72075e37e074ee27139a9a40fc57dc4b308546fb5267e8"
+url = "https://github.com/j178/prek/releases/download/v0.6.0/prek-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/817269897"
 provenance = "github-attestations"
 
 [tools.prek."platforms.macos-arm64"]
-checksum = "sha256:f155453347245a4e41c0142a689ab0ad8a2997d5747b4a5570254286d1a29807"
-url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080816"
+checksum = "sha256:98c73ff610694fa979cce21e6d388f784109524644a6ba3f939dd7e20972d81f"
+url = "https://github.com/j178/prek/releases/download/v0.6.0/prek-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/817269687"
 provenance = "github-attestations"
 
 [tools.prek."platforms.macos-x64"]
-checksum = "sha256:e6fcb68b3f7853cef613d9acb8b497b02c82dcc53147ffc899d97b362a84901f"
-url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080921"
+checksum = "sha256:7c663dd147be194de1655a4c8090d0c27a2862ff4eaea69d3b9c323e5f07eb76"
+url = "https://github.com/j178/prek/releases/download/v0.6.0/prek-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/817269835"
 provenance = "github-attestations"
 
 [tools.prek."platforms.windows-x64"]
-checksum = "sha256:c077339127e07fea07d645ee25b007e454527b45aa9af1671d7644ce20481c21"
-url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080950"
+checksum = "sha256:185e983e212a567a0dba11a1dbca10a8b8d7ac007c7bd344a2d2448fb3240ba4"
+url = "https://github.com/j178/prek/releases/download/v0.6.0/prek-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/817269849"
 provenance = "github-attestations"
 
 [[tools.tart]]
