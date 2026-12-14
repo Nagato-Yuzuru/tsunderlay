@@ -13,7 +13,7 @@
 {% endfor %}
 {% set semconv_attrs = c.refs | rejectattr("key", "in", r.attributes | map(attribute="key") | list) | sort(attribute="key") | unique(attribute="key") | list %}
 {% set ns = namespace(version="") %}
-{% for dep in ctx.dependency_graph[ctx.schema_url] if dep.startswith(semconv_base) %}
+{% for dep in ctx.dependency_graph[ctx.schema_url] | map(attribute="schema_url") if dep.startswith(semconv_base) %}
 {% set ns.version = dep[semconv_base | length:] %}
 {% endfor %}
 {% macro cell(text) %}{{ text | trim | replace("\n", " ") | replace("|", "\\|") }}{% endmacro %}

@@ -1,10 +1,10 @@
 [tools]
 go = "1.27.5"
-"github:open-telemetry/weaver" = "0.28.0"
+"github:open-telemetry/weaver" = "v0.29.0"
 "go:golang.org/x/vuln/cmd/govulncheck" = "1.9.0"
 golangci-lint = "2.15.0"
-jactionlint = "v2.7.0"
-prek = "0.5.12"
+jactionlint = "v2.7.1"
+prek = "0.6.0"
 # The local end-to-end VM needs a macOS host. CI sets MISE_DISABLE_TOOLS=tart.
 tart = { version = "2.42.0", os = ["macos"] }
 zizmor = "1.33.1"
@@ -65,7 +65,7 @@ description = "Download the semconv archive that the telemetry registry depends 
 run = '''
 set -eu
 m=telemetry/manifest.yaml
-sum=ec7886ff60f500814a6f72c9f4955fcd040c019745e6beccb0e61886feae8618
+sum=32f2ba6b5f38d631174a729b9ddc786dbd54b0e85e19a8889ce974cbe7e2197b
 v=$(sed -n 's#^ *- schema_url: https://opentelemetry.io/schemas/##p' "$m")
 f=.cache/weaver/semconv-v$v.tar.gz
 if ! grep -qxF "    registry_path: $f[model]" "$m"; then
