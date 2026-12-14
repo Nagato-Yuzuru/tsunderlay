@@ -5,10 +5,12 @@
 # release, this workflow builds a universal darwin binary from the tag with a
 # provenance attestation, attaches it, and publishes the release.
 #
-# Two repository rulesets make the merge the only way to release: only the
-# owner can merge to main, and only the release GitHub App can create a v*
-# tag. The README tells users to verify the attestation against this file,
-# so the build must stay in a workflow with this path.
+# The merge of the release PR is the only way to release. The ruleset of
+# main admits a change only through a PR with passing checks, and the ruleset
+# of v* tags lets only the release GitHub App create a tag. The App key is in
+# the release environment, which admits only main. The README tells users to
+# verify the attestation against this file, so the build must stay in a
+# workflow with this path.
 #
 # If build or publish fails, use "Re-run failed jobs". A new run of the
 # release-please job does not make the release again, because the tag exists.
