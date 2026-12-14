@@ -15,9 +15,13 @@
   // version. Without the wait, a compromised release is not filtered out,
   // so a person reviews each one. It does not join the weekly group and
   // does not wait for the schedule.
+  // release-please lists a fix in the release notes and releases a patch
+  // version for it, and it hides a chore. Thus a security update is a fix:
+  // the binary changes because of a vulnerability.
   vulnerabilityAlerts: {
     automerge: false,
     labels: ["security"],
+    semanticCommitType: "fix",
   },
   customManagers: [
     {
@@ -32,6 +36,15 @@
     },
   ],
   packageRules: [
+    {
+      // config:recommended makes an update of a Go module that the code
+      // requires a fix. A routine update does not change what a user of
+      // the binary sees, so it is a chore: it is not in the release notes
+      // and does not make a release. The rules below and the
+      // vulnerabilityAlerts above make the exceptions.
+      matchPackageNames: ["*"],
+      semanticCommitType: "chore",
+    },
     {
       // One PR each week holds all non-major updates, so that the CI runs
       // once for them.
@@ -83,6 +96,9 @@
       schedule: ["at any time"],
       minimumReleaseAge: null,
       automerge: false,
+      // The binary includes the standard library, so the fixes of a point
+      // release reach the users.
+      semanticCommitType: "fix",
     },
   ],
 }
