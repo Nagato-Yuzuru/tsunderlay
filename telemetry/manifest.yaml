@@ -12,5 +12,5 @@ dependencies:
   # Weaver: the mise tasks and the hooks run Weaver in the repository root.
   # A .weaver.toml schema_url_overrides entry does not prevent the clone in
   # Weaver 0.28.0: it applies after the dependency is fetched.
-  - schema_url: https://opentelemetry.io/schemas/1.43.0
-    registry_path: .cache/weaver/semconv-v1.43.0.tar.gz[model]
+  - schema_url: https://opentelemetry.io/schemas/1.45.0
+    registry_path: .cache/weaver/semconv-v1.45.0.tar.gz[model]

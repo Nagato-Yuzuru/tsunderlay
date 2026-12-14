@@ -4,7 +4,7 @@
 
 package main
 
-import semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+import semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 
 // Log attribute keys. A key is a contract with the queries of the operator:
 // do not rename one. docs/telemetry.md describes each key.

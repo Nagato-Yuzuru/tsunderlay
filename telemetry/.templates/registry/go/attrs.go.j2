@@ -34,7 +34,7 @@ const (
 
 package main
 
-{% for dep in ctx.dependency_graph[ctx.schema_url] if dep.startswith(semconv_base) -%}
+{% for dep in ctx.dependency_graph[ctx.schema_url] | map(attribute="schema_url") if dep.startswith(semconv_base) -%}
 import semconv "go.opentelemetry.io/otel/semconv/v{{ dep[semconv_base | length:] }}"
 {%- endfor %}
 
