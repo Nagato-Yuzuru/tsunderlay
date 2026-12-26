@@ -3,7 +3,7 @@ go = "1.27.5"
 "github:open-telemetry/weaver" = "v0.29.0"
 "go:golang.org/x/vuln/cmd/govulncheck" = "1.9.0"
 golangci-lint = "2.15.0"
-jactionlint = "v2.7.1"
+jactionlint = "v3.1.0"
 prek = "0.6.0"
 # The local end-to-end VM needs a macOS host. CI sets MISE_DISABLE_TOOLS=tart.
 tart = { version = "2.42.0", os = ["macos"] }
